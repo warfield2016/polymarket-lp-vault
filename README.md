@@ -17,15 +17,7 @@ The contract keeps two separate numbers:
 | `operatorPrincipal` | A fact: USDC taken minus USDC returned | The funding limit and what counts as profit |
 | `operatorValue` | A claim: what the operator says it holds | Only the share price |
 
-```mermaid
-flowchart LR
-  D[Depositors] -- USDC --> V[Vault]
-  V -- shares --> D
-  V -- up to the limit --> O[Operator]
-  O -- funds and profit --> V
-  O -. reported value .-> V
-  D -- "queue, wait, claim" --> V
-```
+![Money moves between depositors, the vault and the operator. The operator's report is separate](images/flow.svg)
 
 ## Bugs I found in my first version
 
